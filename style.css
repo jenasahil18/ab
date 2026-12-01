@@ -1,0 +1,35 @@
+:root{--ink:#1c1c1e;--bg:#fafaf8;--hit:#e5484d}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);overscroll-behavior:none;
+  font-family:"Avenir Next","Nunito","Segoe UI",system-ui,sans-serif;color:var(--ink)}
+#stage{position:fixed;inset:0;touch-action:none;cursor:crosshair;overflow:hidden}
+#world{position:absolute;inset:0;will-change:transform}
+#world img{position:absolute;display:block;pointer-events:none;-webkit-user-drag:none}
+#char{z-index:1}
+#gun{z-index:2}
+#mq{position:absolute;left:0;top:0;z-index:3;pointer-events:none;opacity:0;will-change:transform}
+#mq img{position:static!important;width:100%;height:100%;object-fit:contain}
+#mq.pop{transition:opacity .22s ease-out,filter .22s;opacity:0!important;filter:blur(3px)}
+#fx{position:absolute;inset:0;z-index:4;pointer-events:none}
+
+/* HUD */
+#hud{position:absolute;left:0;right:0;top:0;z-index:10;pointer-events:none;
+  padding:calc(env(safe-area-inset-top,0px) + 14px) 16px 0;display:flex;justify-content:center}
+#score{text-align:center;line-height:1}
+#kills{font-size:clamp(60px,18vw,104px);font-weight:800;letter-spacing:-.02em;display:block}
+#kills.bump{animation:bump .22s ease-out}
+@keyframes bump{40%{transform:scale(1.18)}}
+#label{display:block;margin-top:6px;font-size:13px;font-weight:700;letter-spacing:.22em}
+.btn{position:absolute;top:calc(env(safe-area-inset-top,0px) + 16px);width:42px;height:42px;border:2px solid var(--ink);
+  background:var(--bg);color:var(--ink);display:grid;place-items:center;padding:0;cursor:pointer;pointer-events:auto}
+.btn:active{transform:scale(.92)}
+.btn:focus-visible{outline:3px solid var(--hit);outline-offset:2px}
+#btnX{left:16px;border-radius:50%}
+#btnPause{right:16px;border-radius:12px}
+.btn svg{width:18px;height:18px}
+
+/* overlay */
+#overlay{position:absolute;inset:0;z-index:20;display:grid;place-items:center;background:rgba(250,250,248,.72);
+  font-size:22px;font-weight:800;letter-spacing:.04em;text-align:center;cursor:pointer}
+#overlay.hidden{display:none}
+@media (prefers-reduced-motion:reduce){#kills.bump{animation:none}}

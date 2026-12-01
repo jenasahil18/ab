@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Mosquito Shooter</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="stage">
+  <div id="world">
+    <img id="char" alt="">
+    <img id="gun" alt="">
+    <div id="mq"><img id="mqImg" alt=""></div>
+    <canvas id="fx"></canvas>
+  </div>
+
+  <div id="hud">
+    <div id="score"><span id="kills">0</span><span id="label">TOTAL KILLS</span></div>
+  </div>
+  <button class="btn" id="btnX" aria-label="Restart game">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+  </button>
+  <button class="btn" id="btnPause" aria-label="Pause game">
+    <svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
+  </button>
+  <div id="overlay">Tap to start</div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
